@@ -14,5 +14,8 @@ ARGS=(
   CONFIG_WLAN_DRV_BUILD_IN=y
 )
 
-make -j"$(nproc)" "${ARGS[@]}" cannon_user_defconfig
+if [ ! -f out/.config ]; then
+  make -j"$(nproc)" "${ARGS[@]}" cannon_user_defconfig
+fi
+
 make -j"$(nproc)" "${ARGS[@]}"
