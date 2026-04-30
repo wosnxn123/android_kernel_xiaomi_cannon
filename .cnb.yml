@@ -1,0 +1,15 @@
+$:
+  vscode:
+    - runner:
+        tags: cnb:arch:amd64
+        cpus: 16
+      docker:
+        build: .ide/Dockerfile
+      services:
+        - vscode
+      stages:
+        - name: show-env
+          script:
+            - nproc
+            - uname -a
+            - git --version
